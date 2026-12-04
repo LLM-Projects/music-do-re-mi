@@ -46,16 +46,15 @@ export default function NewsPage() {
       {/* Announcement pop-up. UPDATE this (or delete it) for each new event.
           FIX 1: buttonLink was "/news", the page you are already on, so the
                  button did nothing. "#events" now scrolls to the events list.
-          FIX 2: expiresAt stops the pop-up appearing after the concert is over
-                 (the concert starts 3 PM on Nov 22, 2026; Eastern time). */}
+          FIX 2: expiresAt stops the pop-up appearing after the concert is over*/}
       <SpecialOfferPopup
-        title="Music Do-Re-Mi's Appreciation Concert"
-        details="November 22, 2026"
-        description="This performance is a concert organized to showcase the dedication, creativity, and progress of our students while also celebrating the spirit of Thanksgiving."
+        title="Music Do-Re-Mi Christmas Pajama Concert"
+        details="December 12, 2026"
+        description="Join us on Saturday, December 12 at 6:30 pm for our Christmas Concert. Bring your holiday spirit and your coziest sleepwear to our Christmas Concert, where our students showcase their playing skills in a low stress environment!"
         buttonText="View Our Events"
         buttonLink="#events"
-        footnote="Spend an afternoon of gratitude, joy, and artistic expression with us!"
-        expiresAt="2026-11-23T00:00:00-05:00"
+        footnote="Spend an evening of music, relaxation, and holiday cheer with us!"
+        expiresAt="2026-12-13T00:00:00-05:00"
       />
       
       {/* Hero Section */}
