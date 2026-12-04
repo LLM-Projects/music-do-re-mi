@@ -8,8 +8,21 @@ export const newsData = {
       favicon:
         "https://static.cdninstagram.com/rsrc.php/v4/yI/r/VsNE-OHk_8a.png",
       posts: [
-          {
-          title: "Music Do-Re-Mi Appreciation Concert",
+        {
+          title: "Music Do-Re-Mi Christmas Pajama Concert",
+          description:
+            "Join us on Saturday, December 12 at 6:30 pm for our Christmas Concert. Bring your holiday spirit and your coziest sleepwear to our Christmas Concert, where our students showcase their playing skills in a low stress environment!",
+          images: [
+            "assets/events/Pajama concert.png",
+          ],
+          duration: 800,
+          url: "",
+          meta: {
+            type: "post",
+          },
+        },  
+        {
+          title: "Music Do-Re-Mi Thanksgiving Appreciation Concert",
           description:
             "Join us on Sunday, November 22 at 3:00 pm for our Appreciation Concert. This performance is a concert organized to showcase the dedication, creativity, and progress of our students while also celebrating the spirit of Thanksgiving. It will be an afternoon of gratitude, joy, and artistic expression, bringing everyone together through the power of music!",
           images: [
