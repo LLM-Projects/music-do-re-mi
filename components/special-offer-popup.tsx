@@ -17,16 +17,14 @@ import {
 } from "@/components/ui/card";
 
 export interface SpecialOfferPopupProps {
-  title: string; // coloured header text
-  details: string; // big line, e.g. the event date
-  description: string; // paragraph under the date
+  title: string;
+  details: string;
+  description: string;
   buttonText: string;
-  buttonLink: string; // where the button goes ("#events" scrolls on the same page)
-  footnote?: string; // small grey text at the bottom
-  delay?: number; // ms before the pop-up appears
-  defaultOpen?: boolean; // true = show immediately, no delay
-  // NEW: ISO date/time after which the pop-up never shows again, e.g.
-  // "2026-11-23T00:00:00-05:00". Stops an expired event from staying up forever.
+  buttonLink: string;
+  footnote?: string;
+  delay?: number;
+  defaultOpen?: boolean;
   expiresAt?: string;
 }
 
@@ -43,10 +41,7 @@ export default function SpecialOfferPopup({
 }: SpecialOfferPopupProps) {
   const [isOpen, setIsOpen] = useState(defaultOpen);
 
-  // Open the pop-up after the delay (unless it has expired).
   useEffect(() => {
-    // Checked in the browser so it uses the visitor's real "now"
-    // (a static site is built once, so build-time checks would go stale).
     if (expiresAt && Date.now() >= new Date(expiresAt).getTime()) {
       setIsOpen(false);
       return;
@@ -57,16 +52,14 @@ export default function SpecialOfferPopup({
       setIsOpen(true);
     }, delay);
 
-    return () => clearTimeout(timer); // cancel if the page is left early
+    return () => clearTimeout(timer);
   }, [delay, defaultOpen, expiresAt]);
 
   if (!isOpen) return null;
 
   return (
-    // Dark full-screen overlay
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 animate-fade-in">
       <Card className="relative w-full max-w-md overflow-hidden">
-        {/* Close button. FIX: added aria-label so screen readers announce it */}
         <Button
           variant="ghost"
           size="icon"
@@ -83,17 +76,12 @@ export default function SpecialOfferPopup({
 
         <CardContent className="space-y-4 p-6 pt-8">
           <div className="text-center text-2xl font-bold">{details}</div>
-
           <p className="text-center">{description}</p>
 
           <div className="flex justify-center">
             <div className="relative">
-              {/* Glowing, pulsing halo behind the button */}
               <div className="absolute -inset-1 rounded-lg bg-gradient-to-r from-rose-400 via-fuchsia-500 to-indigo-500 opacity-75 blur-sm animate-pulse" />
 
-              {/* FIX: on the News page the old button linked to /news (the page
-                  you're already on) so clicking did nothing visible. Now it also
-                  closes the pop-up so the "#events" anchor is actually revealed. */}
               <Button asChild className="relative">
                 <Link href={buttonLink} onClick={() => setIsOpen(false)}>
                   {buttonText}
