@@ -1,3 +1,5 @@
+# Builds the site and publishes it to GitHub Pages every time `master` is updated
+# (or when you press "Run workflow" in the GitHub Actions tab).
 name: Deploy to GitHub Pages
 
 on:
@@ -27,6 +29,12 @@ jobs:
           node-version: "20"
           cache: 'npm'
       
+      # NOTE: this deletes package-lock.json and does a forced install, so each
+      # deploy may pull slightly different package versions than you tested
+      # locally. It exists because package-lock.json is out of sync with
+      # package.json (React 19 peer-dependency conflicts). Better long-term fix:
+      # run `npm install --legacy-peer-deps` locally, commit the new
+      # package-lock.json, then use `npm ci --legacy-peer-deps` here.
       - name: Install dependencies (force)
         run: |
           rm -rf node_modules package-lock.json
@@ -43,7 +51,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./out   # "next build" writes the static site here (output: "export")
 
   deploy:
     environment:
