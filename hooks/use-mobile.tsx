@@ -1,3 +1,7 @@
+// hooks/use-mobile.tsx
+// useIsMobile(): true when the window is narrower than 768px (updates on resize).
+// Used by shadcn/ui's sidebar. NOTE: identical copy at components/ui/use-mobile.tsx.
+
 import * as React from "react"
 
 const MOBILE_BREAKPOINT = 768
