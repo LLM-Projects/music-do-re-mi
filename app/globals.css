@@ -23,8 +23,9 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
-    --primary: 346.8 77.2% 49.8%;
-    --primary-foreground: 355.7 100% 97.3%;
+    /* Accent colour: set in data/theme.ts (variables written by app/layout.tsx) */
+    --primary: var(--accent-primary, 346.8 77.2% 49.8%);
+    --primary-foreground: var(--accent-primary-foreground, 355.7 100% 97.3%);
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
     --muted: 210 40% 96.1%;
@@ -35,7 +36,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 346.8 77.2% 49.8%;
+    --ring: var(--accent-primary, 346.8 77.2% 49.8%);
     --radius: 0.5rem;
   }
 
@@ -46,8 +47,9 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
-    --primary: 346.8 77.2% 49.8%;
-    --primary-foreground: 355.7 100% 97.3%;
+    /* Accent colour: set in data/theme.ts (variables written by app/layout.tsx) */
+    --primary: var(--accent-primary, 346.8 77.2% 49.8%);
+    --primary-foreground: var(--accent-primary-foreground, 355.7 100% 97.3%);
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
     --muted: 217.2 32.6% 17.5%;
@@ -58,7 +60,7 @@
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 346.8 77.2% 49.8%;
+    --ring: var(--accent-primary, 346.8 77.2% 49.8%);
   }
 }
 
