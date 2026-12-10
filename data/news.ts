@@ -1,28 +1,23 @@
+// data/news.ts
+// Content for the NEWS & EVENTS page (app/news/page.tsx).
+// To add an event: copy an object in `events.items` (name, date, time, location,
+// image, description, optional `link`). To add a feed post: copy one in
+// `feed.instagram.posts`. Image files live in public/assets/events/.
+
 export const newsData = {
   hero: {
     title: "News & Events",
     description: "Stay updated with the latest events at Music Do-Re-Mi",
   },
+  // Image carousel ("Feed"). A post with a real Instagram `url` shows the Instagram embed;
+  // otherwise its `images` are shown. `link` makes the whole card clickable.
   feed: {
     instagram: {
       favicon:
         "https://static.cdninstagram.com/rsrc.php/v4/yI/r/VsNE-OHk_8a.png",
       posts: [
-        {
-          title: "Music Do-Re-Mi Christmas Pajama Concert",
-          description:
-            "Join us on Saturday, December 12 at 6:30 pm for our Christmas Concert. Bring your holiday spirit and your coziest sleepwear to our Christmas Concert, where our students showcase their playing skills in a low stress environment!",
-          images: [
-            "assets/events/Pajama concert.png",
-          ],
-          duration: 800,
-          url: "",
-          meta: {
-            type: "post",
-          },
-        },  
-        {
-          title: "Music Do-Re-Mi Thanksgiving Appreciation Concert",
+          {
+          title: "Music Do-Re-Mi Appreciation Concert",
           description:
             "Join us on Sunday, November 22 at 3:00 pm for our Appreciation Concert. This performance is a concert organized to showcase the dedication, creativity, and progress of our students while also celebrating the spirit of Thanksgiving. It will be an afternoon of gratitude, joy, and artistic expression, bringing everyone together through the power of music!",
           images: [
@@ -90,6 +85,8 @@ export const newsData = {
       ],
     },
   },
+  // "Latest News": a headline plus award lists grouped by teacher.
+  // CHECK student names that look inconsistent: "Zhenbo/Zhengbo Jiang", "Alex Zheng/Alex Zhou", "Yinan vs Yesheng/Yisheng", "Ricardo Silva Ferierra" (Ferreira?).
   news: {
     title: "Latest News",
     items: [
@@ -213,6 +210,8 @@ export const newsData = {
       },
     ],
   },
+  // "Announcements" cards.
+  // Event location lines use the same address as the footer (Suite #525, 10475 Medlock Bridge Road, Duluth).
   events: {
     title: "Announcements",
     description:
@@ -223,7 +222,7 @@ export const newsData = {
         date: "365 days",
         time: "24 x 7",
         location:
-          "Music Do-Re-Mi School ~ Recital Hall, Suite #525, 10740 Medlock Bridge Road, Johns Creek, GA",
+          "Music Do-Re-Mi School ~ Recital Hall, Suite #525, 10475 Medlock Bridge Road, Duluth, GA",
         image: "/assets/events/musicdoremi-calendar-2026.png",
         description:
           "Stay updated with our events and activities throughout the year. Check out our calendar for upcoming concerts, recitals, and special events.",
@@ -234,7 +233,7 @@ export const newsData = {
         time: "Contact us through our inquiry form",
         link: "https://forms.gle/oBocXnMwkKkmooQb7",
         location:
-          "Music Do-Re-Mi School ~ Recital Hall, Suite #525, 10740 Medlock Bridge Road, Johns Creek, GA",
+          "Music Do-Re-Mi School ~ Recital Hall, Suite #525, 10475 Medlock Bridge Road, Duluth, GA",
         image: "/assets/events/ACMI STUDIO FLYER.png",
         description:
           "Music Do-Re-Mi’s very own recording studio, ACMI recording studio, is now officially open! Run by Berklee student and office manager Tomo, we specialize in recording professional audio and video. With access to our beautiful concert hall (and the grand piano inside) and its naturally pleasing acoustics, as well as professional acoustic treatment from GIK Acoustics, this is the perfect recording service for all of your needs, whether it’s for recitals, auditions, social media, or simply a keepsake. If you’re interested or want to learn more, please click on the flyer above and you’ll be taken to our inquiry form.",
