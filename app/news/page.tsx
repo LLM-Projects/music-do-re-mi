@@ -1,6 +1,19 @@
-// app/news/page.tsx  ("/news")
-// Announcement pop-up, event cards, an image carousel ("Feed") and the
-// "Latest News" achievements list. Content comes from data/news.ts.
+// app/news/page.tsx  ("/news")  -  the "News & Events" page.
+//
+// Sections, top to bottom:
+//   1. Announcement pop-up   - centered box that opens a few seconds after arrival
+//   2. Hero                  - page title and subtitle
+//   3. Events                - one card per event (poster image, place, date, time, text)
+//   4. Feed                  - auto-advancing image/Instagram carousel
+//   5. Latest News           - headline + photo, then award cards grouped by
+//                              category -> teacher -> student
+//
+// WHERE TO EDIT: almost all text, images and links come from data/news.ts
+// (newsData). Add an event, feed post or award there; this file only decides
+// how they are laid out. The only wording kept in THIS file is the pop-up (step 1).
+//
+// This is a "client" page ("use client" below) because the carousel and the
+// pop-ups need to run in the browser.
 
 "use client";
 
@@ -15,6 +28,7 @@ import {
   ArrowUpRight,
   ZoomIn,
 } from "lucide-react";
+// All page content (events, feed posts, awards) - edit data/news.ts to change it.
 import { newsData } from "@/data/news";
 import SpecialOfferPopup from "@/components/special-offer-popup";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,6 +46,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+// Autoplay plugin: makes the Feed carousel slide on its own.
 import Autoplay from "embla-carousel-autoplay";
 import { useRef } from "react";
 
@@ -39,6 +54,7 @@ export default function NewsPage() {
   // FIX: Autoplay({...}) used to be created inline, i.e. a brand-new plugin
   // object on every render. Creating it once with useRef avoids resetting the
   // carousel's timer every time the page re-renders.
+  // delay: 3000 = the Feed carousel moves to the next slide every 3 seconds.
   const autoplay = useRef(Autoplay({ delay: 3000 }));
 
   return (
@@ -46,15 +62,16 @@ export default function NewsPage() {
       {/* Announcement pop-up. UPDATE this (or delete it) for each new event.
           FIX 1: buttonLink was "/news", the page you are already on, so the
                  button did nothing. "#events" now scrolls to the events list.
-          FIX 2: expiresAt stops the pop-up appearing after the concert is over*/}
+          FIX 2: expiresAt stops the pop-up appearing after the concert is over
+                 (the concert starts 3 PM on Nov 22, 2026; Eastern time). */}
       <SpecialOfferPopup
-        title="Music Do-Re-Mi Christmas Pajama Concert"
-        details="December 12, 2026"
-        description="Join us on Saturday, December 12 at 6:30 pm for our Christmas Concert. Bring your holiday spirit and your coziest sleepwear to our Christmas Concert, where our students showcase their playing skills in a low stress environment!"
+        title="Music Do-Re-Mi's Appreciation Concert"
+        details="November 22, 2026"
+        description="This performance is a concert organized to showcase the dedication, creativity, and progress of our students while also celebrating the spirit of Thanksgiving."
         buttonText="View Our Events"
         buttonLink="#events"
-        footnote="Spend an evening of music, relaxation, and holiday cheer with us!"
-        expiresAt="2026-12-13T00:00:00-05:00"
+        footnote="Spend an afternoon of gratitude, joy, and artistic expression with us!"
+        expiresAt="2026-11-23T00:00:00-05:00"
       />
       
       {/* Hero Section */}
@@ -72,7 +89,8 @@ export default function NewsPage() {
         </div>
       </section>
 
-      {/* Events Section. id="events" is the target of the pop-up button above.
+      {/* ========== EVENTS ==========
+          Events Section. id="events" is the target of the pop-up button above.
           Each event image either opens a link (if the event has `link`) or opens
           a full-size picture viewer (Dialog). */}
       <section id="events" className="bg-slate-50 dark:bg-slate-900 py-12 md:py-16 scroll-mt-16">
@@ -80,6 +98,8 @@ export default function NewsPage() {
           {newsData.events.title}
         </h2>
         <div className="w-full px-4 sm:px-6 lg:px-8">
+          {/* Layout: two columns on large screens when there is more than one event,
+              otherwise a single full-width card. */}
           <div
             className={`grid gap-8 ${
               newsData.events.items.length > 1
@@ -88,14 +108,19 @@ export default function NewsPage() {
             }`}
           >
             {newsData.events.items.map((event, index) => {
+              // Optional: an event in data/news.ts can have a `link` (for example a
+              // sign-up or inquiry form). If it does, clicking the poster opens that
+              // link in a new tab; if not, the poster opens in a full-size viewer.
               const eventLink = "link" in event ? event.link : undefined;
               return (
               <div
                 key={index}
                 className="bg-white dark:bg-slate-800 rounded-lg overflow-hidden border dark:border-slate-700 shadow-sm hover:shadow-md transition-shadow"
               >
+                {/* Poster area. object-contain below shows the whole picture without cropping. */}
                 <div className="relative h-[clamp(18rem,65vh,48rem)] bg-slate-100 dark:bg-slate-900">
                   {eventLink ? (
+                    // CASE 1: the event has a link -> the poster is a link to it.
                     <a
                       href={eventLink}
                       target="_blank"
@@ -116,6 +141,9 @@ export default function NewsPage() {
                       </span>
                     </a>
                   ) : (
+                  // CASE 2: no link -> clicking the poster opens it larger in a
+                  // pop-up viewer (Dialog). The title/description inside are hidden
+                  // visually (sr-only) but read aloud by screen readers.
                   <Dialog>
                     <DialogTrigger asChild>
                       <button
@@ -156,6 +184,8 @@ export default function NewsPage() {
                   </Dialog>
                   )}
                 </div>
+                {/* Text under the poster: name, then location, date, time and description.
+                    The small coloured icons are decorative. */}
                 <div className="p-6">
                   <h3 className="text-xl font-semibold">{event.name}</h3>
                   <div className="mb-2 flex items-start gap-2">
@@ -187,8 +217,12 @@ export default function NewsPage() {
         </div>
       </section>
 
-      {/* Social Media Feed: auto-advancing carousel (3 s). Posts with an Instagram
-          URL show the Instagram embed; others show their local images. */}
+      {/* ========== FEED ==========
+          Social Media Feed: auto-advancing carousel (3 s). Posts with an Instagram
+          URL show the Instagram embed; others show their local images.
+          The posts live in newsData.feed.instagram.posts (data/news.ts). Each post has:
+            title, description, optional `url` (Instagram), optional `images` (files in
+            public/assets) and an optional `link` (e.g. an inquiry form). */}
       <section className="bg-slate-50 dark:bg-slate-900 py-12 md:py-16">
         <h2 className="text-3xl font-bold tracking-tighter text-center mb-8 text-foreground">
           Feed
@@ -204,13 +238,17 @@ export default function NewsPage() {
           >
             <CarouselContent>
               {newsData.feed.instagram.posts.map((post, postIndex) => {
+                // Decide what kind of post this is.
+                // Instagram posts/reels are marked with meta.type in data/news.ts.
                 const contentType = post.meta?.type;
                 const isInstagram =
                   contentType === "reel" || contentType === "post";
                 const hasUrl = post.url && post.url.trim() !== "";
                 const postLink = "link" in post ? post.link : undefined;
 
-                // If Instagram embed with URL, show it
+                // TYPE A - Instagram post/reel with a URL: show Instagram's own
+                // embedded player (`<post url>embed/`) with the title on top, and
+                // make the whole card a link to the original post.
                 if (isInstagram && hasUrl) {
                   return (
                     <CarouselItem key={`post-${postIndex}`}>
@@ -257,7 +295,10 @@ export default function NewsPage() {
                   );
                 }
 
-                // For local images, create a carousel item for each image
+                // TYPE B - everything else: one carousel slide per picture, using
+                // images stored on this site. If the post has a `link`, an invisible
+                // layer on top makes the slide clickable (opens in a new tab).
+                // Pictures that are not stored in /assets are skipped (return null).
                 return post.images?.map((image: string, imageIndex: number) => {
                   const isLocalImage =
                     image?.startsWith("/assets/") ||
@@ -319,7 +360,10 @@ export default function NewsPage() {
         </div>
       </section>
 
-      {/* Latest News: headline + photo, then award cards grouped by category and teacher */}
+      {/* ========== LATEST NEWS ==========
+          Latest News: headline + photo, then award cards grouped by category and teacher.
+          Each item in newsData.news.items = photo, date, title, summary, longer text
+          and (optional) `achievements`. */}
       <section className="container py-12 md:py-16">
         <h2 className="text-3xl font-bold tracking-tighter mb-8 text-foreground">
           {newsData.news.title}
@@ -352,7 +396,11 @@ export default function NewsPage() {
               </div>
             </div>
 
-            {/* Awards Section */}
+            {/* Awards Section (only shown when the news item has `achievements`).
+                Structure in data/news.ts:
+                  achievements -> category (piano / clarinet / other)
+                               -> teachers -> students -> list of awards.
+                One grey box per category, one heading per teacher, one small card per student. */}
             {item.achievements && (
               <div className="space-y-12">
                 {Object.entries(item.achievements).map(
@@ -361,6 +409,9 @@ export default function NewsPage() {
                       key={key}
                       className="bg-slate-50 dark:bg-slate-900 rounded-lg p-8"
                     >
+                      {/* Category heading. The icon depends on the category key:
+                          music note for "piano" and "clarinet", award ribbon for "other".
+                          To give a new category its own icon, add another line like these. */}
                       <div className="flex items-center gap-3 mb-6">
                         {key === "piano" && (
                           <Music className="h-6 w-6 text-rose-500" />
@@ -383,6 +434,7 @@ export default function NewsPage() {
                                   Teacher: {teacher.name}
                                 </h5>
                               </div>
+                              {/* One card per student: name on top, then each award with a small ribbon. */}
                               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                 {teacher.students.map(
                                   (student: any, studentIndex: number) => (
