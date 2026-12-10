@@ -1,3 +1,8 @@
+// hooks/use-toast.ts
+// shadcn/ui toast state manager (the pop-up "toast" notifications).
+// NOTE: identical copy at components/ui/use-toast.ts; keep one and delete the other.
+// The site does not currently show any toasts.
+
 "use client"
 
 // Inspired by react-hot-toast library
@@ -8,9 +13,12 @@ import type {
   ToastProps,
 } from "@/components/ui/toast"
 
+// How many toasts can be on screen at once, and how long (ms) a dismissed toast
+// stays in memory before it is removed. Normally no need to change these.
 const TOAST_LIMIT = 1
 const TOAST_REMOVE_DELAY = 1000000
 
+// The shape of one toast: its text, an optional action button and an id.
 type ToasterToast = ToastProps & {
   id: string
   title?: React.ReactNode
@@ -18,6 +26,8 @@ type ToasterToast = ToastProps & {
   action?: ToastActionElement
 }
 
+// The four things that can happen to a toast: add, update, dismiss (hide) or
+// remove (delete from memory). The `reducer` below handles each one.
 const actionTypes = {
   ADD_TOAST: "ADD_TOAST",
   UPDATE_TOAST: "UPDATE_TOAST",
@@ -25,6 +35,7 @@ const actionTypes = {
   REMOVE_TOAST: "REMOVE_TOAST",
 } as const
 
+// Gives every toast its own id (1, 2, 3, ...).
 let count = 0
 
 function genId() {
@@ -56,6 +67,7 @@ interface State {
   toasts: ToasterToast[]
 }
 
+// Timers that delete a dismissed toast from memory after TOAST_REMOVE_DELAY.
 const toastTimeouts = new Map<string, ReturnType<typeof setTimeout>>()
 
 const addToRemoveQueue = (toastId: string) => {
@@ -74,6 +86,8 @@ const addToRemoveQueue = (toastId: string) => {
   toastTimeouts.set(toastId, timeout)
 }
 
+// The reducer takes the current list of toasts plus one action and returns the
+// new list. Think of it as the rulebook for how the list changes.
 export const reducer = (state: State, action: Action): State => {
   switch (action.type) {
     case "ADD_TOAST":
@@ -129,10 +143,13 @@ export const reducer = (state: State, action: Action): State => {
   }
 }
 
+// Shared state: every component that calls useToast() is added to `listeners`
+// and is told whenever the toast list changes.
 const listeners: Array<(state: State) => void> = []
 
 let memoryState: State = { toasts: [] }
 
+// Apply an action to the shared state and notify every listener.
 function dispatch(action: Action) {
   memoryState = reducer(memoryState, action)
   listeners.forEach((listener) => {
@@ -142,6 +159,8 @@ function dispatch(action: Action) {
 
 type Toast = Omit<ToasterToast, "id">
 
+// toast({ title, description }) shows a notification from anywhere in the site.
+// It returns `dismiss()` to hide it and `update()` to change its text.
 function toast({ ...props }: Toast) {
   const id = genId()
 
@@ -171,6 +190,8 @@ function toast({ ...props }: Toast) {
   }
 }
 
+// React hook for components that need to display the current toasts
+// (used by the Toaster component in components/ui/toaster.tsx).
 function useToast() {
   const [state, setState] = React.useState<State>(memoryState)
 
