@@ -1,8 +1,3 @@
-// components/footer.tsx
-// Site footer: school blurb + social icons, quick links, and contact details.
-// All text comes from `footerData` in data/index.ts, so edit it there.
-// (Server component: no state needed.)
-
 import Link from "next/link";
 import {
   Music,
@@ -30,7 +25,6 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground">
               {footerData.description}
             </p>
-            {/* Social icons: the icon is chosen by matching the name in the data file */}
             <div className="flex gap-4">
               {footerData.socialLinks.map((social) => (
                 <Link
@@ -52,7 +46,7 @@ export default function Footer() {
               ))}
             </div>
           </div>
-          {/* Column 2: page links (fixed in data/index.ts: "/rentals" -> "/instruments") */}
+
           <div className="space-y-3">
             <h3 className="text-lg font-semibold text-foreground">
               Quick Links
@@ -70,7 +64,7 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-          {/* Column 3: address (opens Google Maps), phone (tap to call), email */}
+
           <div className="space-y-3">
             <h3 className="text-lg font-semibold text-foreground">
               Contact Us
@@ -79,7 +73,7 @@ export default function Footer() {
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 text-rose-500" />
                 <a
-                  href={`https://maps.app.goo.gl/72ix6jkf4rkgJQsK7`}
+                  href="https://maps.app.goo.gl/72ix6jkf4rkgJQsK7"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-primary"
@@ -108,7 +102,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        {/* Copyright line: the year updates itself when the site is built */}
+
         <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
           <p>
             © {new Date().getFullYear()} Music Do-Re-Mi. All rights reserved.
