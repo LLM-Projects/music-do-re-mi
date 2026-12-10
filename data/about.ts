@@ -1,9 +1,17 @@
+// data/about.ts
+// Text for the ABOUT page (app/about/page.tsx).
+// "mission" and "timeline" are not shown right now (their sections are
+// commented out in the page) but the data is kept for when they come back.
+
 export const aboutData = {
+  // Page banner.
   hero: {
     title: "About Music Do-Re-Mi",
     description:
       "Discover our story, mission, and the passionate team behind our music school.",
   },
+  // "Our Story": one array entry = one paragraph. `image` is hosted on postimg.cc;
+  // consider copying it into public/assets.
   story: {
     title: "Our Story",
     content: [
@@ -16,6 +24,7 @@ export const aboutData = {
     image: "https://i.postimg.cc/zGGX2DyZ/temp-Imagenlu7-BM.avif",
     imageAlt: "Music Do-Re-Mi Building",
   },
+  // "Our Mission" (currently hidden on the page).
   mission: {
     title: "Our Mission",
     content: [
@@ -27,6 +36,7 @@ export const aboutData = {
       "We tailor our lessons to fit your goals, ensuring a fun and productive learning experience.",
     ],
   },
+  // "Our Values": `icon` must be one of Music, Users, Award, Clock (see app/about/page.tsx).
   values: {
     title: "Our Values",
     items: [
@@ -56,6 +66,7 @@ export const aboutData = {
       },
     ],
   },
+  // "Our Facilities": photo plus a list of facilities.
   facilities: {
     title: "Our Facilities",
     image:
@@ -84,6 +95,8 @@ export const aboutData = {
       },
     ],
   },
+  // "Our Journey" (currently hidden on the page).
+  // CHECK: says the school opened in 2005, but the home page says "over 30 years".
   timeline: {
     title: "Our Journey",
     items: [
