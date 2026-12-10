@@ -1,9 +1,16 @@
+// data/contact.ts
+// Text for the CONTACT page (app/contact/page.tsx).
+
 export const contactData = {
+  // Page banner.
   hero: {
     title: "Contact Us",
     description:
       "We'd love to hear from you. Reach out with questions about our programs, schedule a tour, or inquire about enrollment.",
   },
+  // The four info cards. `icon` must be MapPin, Phone, Mail or Clock; each string in `content` is one line.
+  // Address is the same everywhere now: 10475 Medlock Bridge Road, Suite 525 (rear building), Duluth, GA 30097.
+  // If it ever changes, update here, in data/news.ts (event locations) and in the footer (data/index.ts).
   contactInfo: {
     items: [
       {
@@ -11,8 +18,8 @@ export const contactData = {
         title: "Visit Us",
         content: [
           "10475 Medlock Bridge Road,",
-          "Street 101 Duluth,",
-          "GA 30097",
+          "Suite 525 (rear building),",
+          "Duluth, GA 30097",
         ],
       },
       {
@@ -36,6 +43,7 @@ export const contactData = {
       },
     ],
   },
+  // Frequently asked questions: { question, answer } pairs shown as cards.
   faq: {
     title: "Frequently Asked Questions",
     items: [
@@ -76,7 +84,7 @@ export const contactData = {
       {
         question: "Where are you located?",
         answer:
-          "Our school and office are located in Johns Creek.  Many of our customers are also in the Alpharetta, Cumming, Duluth, and Suwanee neighborhoods.",
+          "Our school and office are at 10475 Medlock Bridge Road, Suite 525, Duluth, GA 30097 (Johns Creek area), in the rear building. Many of our customers are also in the Alpharetta, Cumming, Johns Creek, and Suwanee neighborhoods.",
       },
     ],
   },
