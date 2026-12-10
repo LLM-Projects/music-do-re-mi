@@ -12,6 +12,8 @@ import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { siteConfig } from "@/data";
 import AOSInit from "@/components/aos-init";
+import { themeConfig } from "@/data/theme";
+import { accentCss } from "@/lib/accent";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -50,6 +52,8 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
+        {/* Accent colour variables, generated from data/theme.ts */}
+        <style id="accent-colors" dangerouslySetInnerHTML={{ __html: accentCss(themeConfig.accent) }} />
         {/*
           Runs BEFORE the page paints so a returning visitor doesn't see a
           flash of the wrong (light/dark) theme.
