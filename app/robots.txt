@@ -1,4 +1,4 @@
-# Tells search engines what they may crawl.
+# Tells search engines what they may crawl. 
 User-Agent: *
 Allow: /
 # /admin does not exist in this project (harmless, safe to delete).
