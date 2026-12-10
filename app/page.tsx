@@ -14,10 +14,13 @@ import { Button } from "@/components/ui/button";
 import { Marquee } from "@/components/ui/marquee";
 import { Card, CardContent } from "@/components/ui/card";
 import { homeData } from "@/data";
+import LessonPopup from "@/components/lesson-popup";
 
 export default function Home() {
   return (
     <div className="flex flex-col">
+      {/* Trial-lesson pop-up (wording and on/off switch: homeData.lessonPopup in data/home.ts) */}
+      <LessonPopup />
 
       {/* Hero Section */}
       <section className="relative overflow-hidden">
