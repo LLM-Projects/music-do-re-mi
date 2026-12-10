@@ -1,9 +1,16 @@
+// data/instruments.ts
+// Text, prices and images for the INSTRUMENTS page (app/instruments/page.tsx).
+// Prices are plain strings; the page adds the "$" and "/month" for credits and
+// rental price. Leave rentalPrice or purchasePrice as "" to hide that line.
+
 export const instrumentsData = {
+  // Page banner.
   hero: {
     title: "Instruments for Rent and Purchase",
     description:
-      "Providing instruments for rental and purchase in Johns Creek for over 30 years",
+      "Providing instruments for rental and purchase in Duluth and the Johns Creek area for over 30 years",
   },
+  // Rent-to-own bullet points + photo (the long intro paragraph is written directly in the page file).
   rent: {
     title: "RENT-TO-OWN Program",
     description: "",
@@ -18,6 +25,7 @@ export const instrumentsData = {
       "https://media.istockphoto.com/id/894058154/photo/musical-instruments.jpg?s=612x612&w=0&k=20&c=uB0TFyqeY1wu1BPyH2EB7NMoOCaSb86pk7YNQ5QVCGQ=",
     imageAlt: "Musical instruments available for rent",
   },
+  // One entry per instrument card. creditsReceived = part of the rent that counts toward buying it.
   instruments: {
     title: "Available Instruments",
     items: [
@@ -54,7 +62,9 @@ export const instrumentsData = {
       {
         name: "Flutes",
         description:
-          "Available in sizes: 1/4, 1/2, 3/4, 4/4. Perfect for classical music, folk, and fingerstyle playing.",
+          // FIX: the old text ("sizes 1/4 ... 4/4", "fingerstyle playing") was copied from a
+          // guitar/violin listing and doesn't describe flutes. Replace with your own wording if you like.
+          "Available for different ages and levels. Perfect for classical music and band.",
         creditsReceived: "35",
         rentalPrice: "45",
         purchasePrice: "$500 - $6000",
@@ -121,6 +131,7 @@ export const instrumentsData = {
       },
     ],
   },
+  // Rental plans, process steps and policies below are currently NOT shown on the site (sections commented out in the page).
   plans: {
     title: "Rental Plans",
     items: [
@@ -234,13 +245,16 @@ export const instrumentsData = {
       },
     ],
   },
+  // Bottom call-to-action box.
   cta: {
     title:
       "Start your musical journey today—no strings attached (unless it's a violin, of course)! 🎶",
     description:
-      "Ready to rent your first instrument? Stop by our location in Johns Creek, GA, or contact us to learn more about our rental options!",
+      "Ready to rent your first instrument? Stop by our location in Duluth, GA (rear building, Suite 525), or contact us to learn more about our rental options!",
     buttons: [
       { label: "Contact Us", href: "/contact" },
+      // Link to the Lessons section (trial lesson details) on the Lessons and Faculty page
+      { label: "Lessons and Teachers", href: "/faculty#lessons" },
       { label: "Latest Updates", href: "/news" },
     ],
   },
