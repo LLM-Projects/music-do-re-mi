@@ -1,4 +1,8 @@
 "use client";
+// components/theme-provider.tsx
+// Keeps track of the current theme ("light" | "dark" | "system"), saves the
+// choice in localStorage, and puts the matching class on <html> so Tailwind's
+// `dark:` styles switch on and off.
 
 import type React from "react";
 import { createContext, useContext, useEffect, useState } from "react";
@@ -29,12 +33,25 @@ export function ThemeProvider({
   storageKey = "theme",
   ...props
 }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>(() =>
-    typeof window !== "undefined"
-      ? (localStorage.getItem(storageKey) as Theme) || defaultTheme
-      : defaultTheme
-  );
+  // FIX: the old code read localStorage while creating the state. The server
+  // (and the static HTML) always uses `defaultTheme`, so a visitor who had
+  // saved "dark" got a React hydration mismatch. We now start with the default
+  // (same as the server) and load the saved value in an effect after mount.
+  const [theme, setThemeState] = useState<Theme>(defaultTheme);
 
+  // After the first render in the browser, load any saved choice.
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey) as Theme | null;
+      if (saved === "light" || saved === "dark" || saved === "system") {
+        setThemeState(saved);
+      }
+    } catch {
+      /* localStorage can be unavailable (private mode); ignore */
+    }
+  }, [storageKey]);
+
+  // Whenever the theme changes, update the class on <html>.
   useEffect(() => {
     const root = window.document.documentElement;
     root.classList.remove("light", "dark");
@@ -51,11 +68,15 @@ export function ThemeProvider({
     root.classList.add(theme);
   }, [theme]);
 
-  const value = {
+  const value: ThemeProviderState = {
     theme,
-    setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme);
-      setTheme(theme);
+    setTheme: (next: Theme) => {
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch {
+        /* ignore storage errors */
+      }
+      setThemeState(next);
     },
   };
 
@@ -66,6 +87,7 @@ export function ThemeProvider({
   );
 }
 
+// Hook other components use: const { theme, setTheme } = useTheme();
 export const useTheme = () => {
   const context = useContext(ThemeProviderContext);
 
