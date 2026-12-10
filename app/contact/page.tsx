@@ -52,10 +52,7 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* FAQ Section.
-          FIX: this section only had bg-slate-50 (light grey). In dark mode the
-          heading text turns white, so it was white-on-light-grey and unreadable.
-          Added dark:bg-slate-900 like the other pages use. */}
+      {/* FAQ Section*/}
       <section className="bg-slate-50 dark:bg-slate-900 py-12 md:py-16">
         <div className="container">
           <h2 className="text-2xl font-bold text-center mb-8">
