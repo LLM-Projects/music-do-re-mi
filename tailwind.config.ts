@@ -1,6 +1,11 @@
+// tailwind.config.ts
+// Tailwind CSS settings: which files to scan for class names, the theme colours,
+// and the custom animations used around the site (float, wave, fade-in,
+// slide-up, bounce-in). No fixes were needed in this file.
 import type { Config } from "tailwindcss"
 
 const config = {
+  // Dark mode is switched by the "dark" class on <html> (see components/theme-provider.tsx)
   darkMode: ["class"],
   content: [
     "./pages/**/*.{ts,tsx}",
@@ -19,7 +24,17 @@ const config = {
       },
     },
     extend: {
+      // Theme colour names; hsl(var(--x)) reads the variables defined in app/globals.css
       colors: {
+        // The site's pink/rose colour. Values come from the accent chosen in
+        // data/theme.ts (see lib/accent.ts), so changing it recolours every
+        // `rose-*` class on the site. <alpha-value> keeps things like `bg-rose-50/20` working.
+        rose: Object.fromEntries(
+          ["50","100","200","300","400","500","600","700","800","900","950"].map((s) => [
+            s,
+            `rgb(var(--accent-${s}) / <alpha-value>)`,
+          ])
+        ),
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -59,6 +74,7 @@ const config = {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      // keyframes = the steps of each animation; "animation" below sets duration/easing
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -109,7 +125,7 @@ const config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
+  plugins: [require("tailwindcss-animate")], // powers the open/close animations of the shadcn/ui components
 } satisfies Config
 
 export default config
