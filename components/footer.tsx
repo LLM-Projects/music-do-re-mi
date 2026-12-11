@@ -1,3 +1,4 @@
+// footer
 import Link from "next/link";
 import {
   Music,
