@@ -1,7 +1,7 @@
 "use client";
 // components/navbar.tsx
 // Sticky top bar: logo, desktop links, light/dark toggle, and a slide-out
-// menu for mobile. Links come from `navigationLinks` in data/index.ts.
+// menu for mobile. Links come from `navigationLinks` in data/index.ts. 
 
 import { useState } from "react";
 import Link from "next/link";
