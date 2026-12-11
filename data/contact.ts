@@ -37,7 +37,7 @@ export const contactData = {
         title: "Office Hours",
         content: [
           "Weekdays: 3:30 PM - 7:00 PM",
-          "Saturday: 9:00 AM - 6:00 PM",
+          "Saturday: 12:00 PM - 6:00 PM",
           "Sunday: Closed",
         ],
       },
@@ -79,7 +79,7 @@ export const contactData = {
       {
         question: "What if my child grows and needs a larger instrument?",
         answer:
-          "No problem!  If your child has grown out of their rental instrument, we will swap your current instrument for the right size.",
+          "No problem! If your child has grown out of their rental instrument, we will swap your current instrument for the right size.",
       },
       {
         question: "Where are you located?",
