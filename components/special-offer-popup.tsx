@@ -1,5 +1,5 @@
 "use client";
-// components/special-offer-popup.tsx
+// components/special-offer-popup.tsx 
 // A centered announcement pop-up (used on the News page for events).
 // It opens after `delay` ms and can be closed with the X button.
 
