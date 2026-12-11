@@ -61,12 +61,12 @@ export const facultyData = {
         {
           question: "Do we need a violin for the first lesson?",
           // ANSWER GOES HERE (replace the empty quotes below):
-          answer: "no",
+          answer: "No, for trial lessons for students trying out instruments, ",
         },
         {
           question: "Should my child start with private or group lessons?",
           // ANSWER GOES HERE (replace the empty quotes below):
-          answer: "Private for specific. Group for beginners who want to learn the basics first.",
+          answer: "We reccommend private lessons for children who want 1 on 1 time to improve themselves and specific help. We reccommend group lessons for beginners who want to learn the basics and try out the instrument before committing.",
         },
       ],
     },
