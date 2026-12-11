@@ -1,5 +1,5 @@
 <!-- 
-  Sitemap for search engines.
+  Sitemap for search engines. 
   FIX 1: the first line was "<xml version=...>" (missing the "?" characters), which
          makes the file invalid XML so Google would reject the whole sitemap.
   FIX 2: the xmlns must be the official sitemap namespace, not the website URL.
