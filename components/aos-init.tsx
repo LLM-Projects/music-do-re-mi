@@ -3,7 +3,7 @@
 // A tiny "animate on scroll" helper (renders nothing). It watches every element
 // with a data-aos attribute and adds the class "aos-animate" once it scrolls
 // into view. The matching CSS is at the bottom of app/globals.css.
-//
+// 
 // FIX: the old version added the class, but no CSS existed for it, so the
 // data-aos="fade-up" / "zoom-in" etc. attributes on the pages did nothing.
 
