@@ -1,6 +1,6 @@
 // app/not-found.tsx
 // Shown for any URL that doesn't exist (the 404 page).
-// FIX: removed the unused "use client", useRouter import and `router` variable; 
+// FIX: removed the unused "use client", useRouter import and `router` variable;
 // this page needs no client-side code, so it can stay a plain server component.
 
 import { Button } from "@/components/ui/button";
