@@ -65,13 +65,13 @@ export default function NewsPage() {
           FIX 2: expiresAt stops the pop-up appearing after the concert is over
                  (the concert starts 3 PM on Nov 22, 2026; Eastern time). */}
       <SpecialOfferPopup
-        title="Music Do-Re-Mi's Appreciation Concert"
-        details="November 22, 2026"
-        description="This performance is a concert organized to showcase the dedication, creativity, and progress of our students while also celebrating the spirit of Thanksgiving."
+        title="Music Do-Re-Mi's Pajama Concert"
+        details="December 12, 2026"
+        description="Join us on Saturday, December 12 from 6:30 PM - 8 PM for our Christmas Pajama concert! Spend an evening of joy and relaxation while our students showcase their talents."
         buttonText="View Our Events"
         buttonLink="#events"
-        footnote="Spend an afternoon of gratitude, joy, and artistic expression with us!"
-        expiresAt="2026-11-23T00:00:00-05:00"
+        footnote="Spend an evening of holiday joy, and relaxation with us!"
+        expiresAt="2026-12-13T00:00:00-05:00"
       />
       
       {/* Hero Section */}
