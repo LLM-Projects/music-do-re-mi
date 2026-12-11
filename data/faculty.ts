@@ -61,12 +61,12 @@ export const facultyData = {
         {
           question: "Do we need a violin for the first lesson?",
           // ANSWER GOES HERE (replace the empty quotes below):
-          answer: "",
+          answer: "no",
         },
         {
           question: "Should my child start with private or group lessons?",
           // ANSWER GOES HERE (replace the empty quotes below):
-          answer: "",
+          answer: "Private for specific. Group for beginners who want to learn the basics first.",
         },
       ],
     },
