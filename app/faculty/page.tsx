@@ -25,7 +25,7 @@ const detailIcons: Record<string, React.ReactNode> = {
   Location: <MapPin className="h-5 w-5" aria-hidden="true" />,
 };
 
-// "Learn about Lessons" button. Used twice: near the top of the page and after
+// "Learn about Lessons" button. Used twice: near the top of the page and after 
 // the FAQ. Both read their destination from facultyData.lessons.requestLink
 // (see the comment in data/faculty.ts about pasting a Google Form link).
 // Internal links (like "/contact") use Next's <Link>; links starting with
