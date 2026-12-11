@@ -1,5 +1,5 @@
 "use client";
-// components/theme-provider.tsx
+// components/theme-provider.tsx 
 // Keeps track of the current theme ("light" | "dark" | "system"), saves the
 // choice in localStorage, and puts the matching class on <html> so Tailwind's
 // `dark:` styles switch on and off.
