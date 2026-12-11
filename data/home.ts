@@ -44,7 +44,7 @@ export const homeData = {
   about: {
     title: "Our Passion for Music Education",
     description:
-      "For over 30 years, Music Do-Re-Mi has been a cornerstone of musical education in the Duluth, Johns Creek, and Suwanee community",
+      "For over 20 years, Music Do-Re-Mi has been a cornerstone of musical education in the Duluth, Johns Creek, and Suwanee community",
     // Bottom call-to-action box.
     cta: { label: "About Us", href: "/about" },
     image: "/assets/generic/9 - cello lesson.jpg",
