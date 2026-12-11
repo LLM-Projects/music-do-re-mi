@@ -2,7 +2,7 @@
 // Rent-to-own explanation + a card for every instrument (prices in
 // data/instruments.ts). The "Rental Plans", "Process" and "Policies" sections are
 // commented out (hidden) - they need `CardFooter` and the `Table*` components
-// imported if you ever switch them back on.
+// imported if you ever switch them back on. 
 
 import Image from "next/image";
 import Link from "next/link";
