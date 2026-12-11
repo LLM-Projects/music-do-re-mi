@@ -5,7 +5,7 @@
 //   -> Testimonials (scrolling marquee) -> Call-to-action.
 // NOTE: the floating notes/bubbles use Math.random(). That is fine here because
 // this is a server component: positions are chosen once at build time and are
-// not recalculated in the browser (so no React hydration mismatch).
+// not recalculated in the browser (so no React hydration mismatch). 
 
 import Link from "next/link";
 import Image from "next/image";
