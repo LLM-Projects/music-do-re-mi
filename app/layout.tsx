@@ -19,6 +19,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 // SEO / social-sharing metadata. Values come from data/index.ts (siteConfig).
 export const metadata: Metadata = {
+  
   // FIX: without metadataBase, Next builds the og:image URL from "localhost"
   // in a static export, so link previews (Facebook, iMessage, etc.) are broken.
   metadataBase: new URL(siteConfig.url),
