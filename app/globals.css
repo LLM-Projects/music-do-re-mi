@@ -23,6 +23,7 @@
     --card-foreground: 222.2 84% 4.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
+     
     /* Accent colour: set in data/theme.ts (variables written by app/layout.tsx) */
     --primary: var(--accent-primary, 346.8 77.2% 49.8%);
     --primary-foreground: var(--accent-primary-foreground, 355.7 100% 97.3%);
@@ -47,6 +48,7 @@
     --card-foreground: 210 40% 98%;
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
+     
     /* Accent colour: set in data/theme.ts (variables written by app/layout.tsx) */
     --primary: var(--accent-primary, 346.8 77.2% 49.8%);
     --primary-foreground: var(--accent-primary-foreground, 355.7 100% 97.3%);
