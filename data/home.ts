@@ -12,7 +12,7 @@ export const homeData = {
   //  - showDetails: which lines from the Lessons section (data/faculty.ts, lessons.details)
   //    to repeat inside the pop-up, by their label. Remove names to show fewer lines.
   //  - The main button goes to facultyData.lessons.requestLink (data/faculty.ts):
-  //    the Contact page for now, your Google Form later.
+  //    the Contact page for now, your Google Form later. 
   lessonPopup: {
     enabled: true,
     delay: 4000,
