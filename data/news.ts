@@ -2,7 +2,7 @@
 // Content for the NEWS & EVENTS page (app/news/page.tsx).
 // To add an event: copy an object in `events.items` (name, date, time, location,
 // image, description, optional `link`). To add a feed post: copy one in
-// `feed.instagram.posts`. Image files live in public/assets/events/.
+// `feed.instagram.posts`. Image files live in public/assets/events/. 
 
 export const newsData = {
   hero: {
