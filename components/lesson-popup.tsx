@@ -3,7 +3,7 @@
 // HOMEPAGE POP-UP that invites families to request a trial lesson.
 // - Appears a few seconds after the page loads.
 // - Can be closed with the X, the "Maybe later" link, the Escape key, or by
-//   clicking outside the box. Once closed it stays closed for the rest of that
+//   clicking outside the box. Once closed it stays closed for the rest of that 
 //   browser visit (it can show again on a later visit).
 // - The main button goes to the same place as the "Learn about Lessons" buttons:
 //   facultyData.lessons.requestLink in data/faculty.ts (the Contact page now;
