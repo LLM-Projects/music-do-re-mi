@@ -21,7 +21,7 @@ export const aboutData = {
       "At Music Do-Re-Mi, we're more than just a music store—we're a community that believes music should be fun, accessible, and inspiring. From choosing your first instrument to continuing your musical journey, we're here to support you every step of the way.",
       "Whether you're looking for lessons, instrument rentals, repairs, or your next instrument, Music Do-Re-Mi is here to help you learn, play, and grow through music.",
     ],
-    image: "https://i.postimg.cc/zGGX2DyZ/temp-Imagenlu7-BM.avif",
+    image: "public/assets/generic/musicdoremibuilding.png",
     imageAlt: "Music Do-Re-Mi Building",
   },
   // "Our Mission" (currently hidden on the page).
