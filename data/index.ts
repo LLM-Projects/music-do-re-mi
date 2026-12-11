@@ -2,7 +2,7 @@
 // Central site settings: SEO info, navigation menu, footer text. Also re-exports
 // Import data from the individual page files (these re-exports are at the bottom).
 // the data for each page so other files can do:  import { homeData } from "@/data"
-// To change the menu, footer address/phone/email or social links, edit here.
+// To change the menu, footer address/phone/email or social links, edit here. 
 
 // Site configuration
 // Site configuration: used by app/layout.tsx for SEO and Google Analytics.
